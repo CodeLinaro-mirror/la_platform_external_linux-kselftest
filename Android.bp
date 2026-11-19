@@ -110,14 +110,26 @@ sh_test {
         ":kselftest_timer_tests_threadtest",
         ":kselftest_timer_tests_valid-adjtimex",
         ":kselftest_mm_compaction_test",
+        ":kselftest_mm_cow",
+        ":kselftest_mm_droppable",
+        ":kselftest_mm_guard_regions",
         ":kselftest_mm_hugetlb_mmap",
         ":kselftest_mm_hugetlb_shm",
+        ":kselftest_mm_madv_populate",
+        ":kselftest_mm_map_fixed_noreplace",
+        ":kselftest_mm_map_populate",
+        ":kselftest_mm_mdwe_test",
+        ":kselftest_mm_merge",
         ":kselftest_mm_mlock_random_test",
         ":kselftest_mm_mlock2_tests",
+        ":kselftest_mm_mrelease_test",
+        ":kselftest_mm_mseal_test",
         ":kselftest_mm_on_fault_limit",
         ":kselftest_mm_mremap_dontunmap",
         ":kselftest_mm_mremap_test",
+        ":kselftest_mm_process_madv",
         ":kselftest_mm_uffd_unit_tests",
+        ":kselftest_mm_uffd_wp_mremap",
         ":kselftest_mm_thuge_gen",
         ":kselftest_mm_transhuge_stress",
         ":kselftest_mm_run_vmtests",
@@ -260,14 +272,26 @@ sh_test {
         ":kselftest_timer_tests_threadtest",
         ":kselftest_timer_tests_valid-adjtimex",
         ":kselftest_mm_compaction_test",
+        ":kselftest_mm_cow",
+        ":kselftest_mm_droppable",
+        ":kselftest_mm_guard_regions",
         ":kselftest_mm_hugetlb_mmap",
         ":kselftest_mm_hugetlb_shm",
+        ":kselftest_mm_madv_populate",
+        ":kselftest_mm_map_fixed_noreplace",
+        ":kselftest_mm_map_populate",
+        ":kselftest_mm_mdwe_test",
+        ":kselftest_mm_merge",
         ":kselftest_mm_mlock_random_test",
         ":kselftest_mm_mlock2_tests",
+        ":kselftest_mm_mrelease_test",
+        ":kselftest_mm_mseal_test",
         ":kselftest_mm_on_fault_limit",
         ":kselftest_mm_mremap_dontunmap",
         ":kselftest_mm_mremap_test",
+        ":kselftest_mm_process_madv",
         ":kselftest_mm_uffd_unit_tests",
+        ":kselftest_mm_uffd_wp_mremap",
         ":kselftest_mm_thuge_gen",
         ":kselftest_mm_transhuge_stress",
         ":kselftest_mm_run_vmtests",
@@ -1871,6 +1895,159 @@ cc_test {
     },
     srcs: [
         "tools/testing/selftests/mm/uffd-unit-tests.c",
+    ],
+    // v7.3 userfaultfd RWP UAPI is missing from bionic's kernel headers.
+    // TODO(b/578943197): Drop once bionic ships v7.3 kernel headers.
+    cflags: ["-include uffd-compat.h"],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "libcap",
+        "kselftest_mm_uffd_common",
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_cow",
+    stem: "cow",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/cow.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "libcap",
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_droppable",
+    stem: "droppable",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/droppable.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+}
+
+cc_test {
+    name: "kselftest_mm_guard_regions",
+    stem: "guard-regions",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/guard-regions.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_madv_populate",
+    stem: "madv_populate",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/madv_populate.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_map_fixed_noreplace",
+    stem: "map_fixed_noreplace",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/map_fixed_noreplace.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+}
+
+cc_test {
+    name: "kselftest_mm_map_populate",
+    stem: "map_populate",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/map_populate.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_mdwe_test",
+    stem: "mdwe_test",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/mdwe_test.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+}
+
+cc_test {
+    name: "kselftest_mm_merge",
+    stem: "merge",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/merge.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_mrelease_test",
+    stem: "mrelease_test",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/mrelease_test.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_mseal_test",
+    stem: "mseal_test",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/mseal_test.c",
+    ],
+    local_include_dirs: [
+        "tools/testing/selftests/mm",
+    ],
+    defaults: ["kselftest_template_defaults"],
+}
+
+cc_test {
+    name: "kselftest_mm_process_madv",
+    stem: "process_madv",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/process_madv.c",
+    ],
+    defaults: ["kselftest_template_defaults"],
+    static_libs: [
+        "kselftest_vm_util",
+    ],
+}
+
+cc_test {
+    name: "kselftest_mm_uffd_wp_mremap",
+    stem: "uffd-wp-mremap",
+    relative_install_path: "vts_linux_kselftest/mm",
+    srcs: [
+        "tools/testing/selftests/mm/uffd-wp-mremap.c",
     ],
     // v7.3 userfaultfd RWP UAPI is missing from bionic's kernel headers.
     // TODO(b/578943197): Drop once bionic ships v7.3 kernel headers.

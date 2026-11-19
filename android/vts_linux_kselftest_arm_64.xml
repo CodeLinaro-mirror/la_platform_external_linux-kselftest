@@ -51,6 +51,8 @@
         <option name="test-command-line" key="timers_raw_skew_arm_64" value="cd &ktest_dir;/*/.; ./raw_skew 30" />
         <option name="test-command-line" key="vDSO_kselftest_vdso_test_abi_arm_64" value="cd &ktest_dir;/*/.; ./kselftest_vdso_test_abi" />
         <option name="test-command-line" key="vDSO_kselftest_vdso_test_gettimeofday_arm_64" value="cd &ktest_dir;/*/.; ./kselftest_vdso_test_gettimeofday" />
+        <option name="test-command-line" key="mm_map_fixed_noreplace_arm_64" value="cd &ktest_dir;/*/.; ./map_fixed_noreplace" />
+        <option name="test-command-line" key="mm_map_populate_arm_64" value="cd &ktest_dir;/*/.; ./map_populate" />
         <option name="test-command-line" key="mm_mremap_dontunmap_arm_64" value="cd &ktest_dir;/*/.; ./mremap_dontunmap" />
         <option name="test-command-line" key="mm_mremap_test_arm_64" value="cd &ktest_dir;/*/.; ./mremap_test" />
         <option name="test-command-line" key="memfd_test_arm_64" value="cd &ktest_dir;/*/.; ./memfd_test" />
@@ -73,6 +75,20 @@
         <option name="test-command-line" key="timers_threadtest_arm_64" value="cd &ktest_dir;/*/.; ./threadtest" />
         <option name="test-command-line" key="timers_valid_adjtimex_arm_64" value="cd &ktest_dir;/*/.; ./valid-adjtimex" />
         <option name="test-command-line" key="vDSO_kselftest_vdso_test_getcpu_arm_64" value="cd &ktest_dir;/*/.; ./kselftest_vdso_test_getcpu" />
+        <option name="test-command-line" key="mm_cow_arm_64" value="cd &ktest_dir;/*/.; ./cow" />
+        <option name="min-kernel-version" key="mm_cow_arm_64" value="6.1" />
+        <option name="test-command-line" key="mm_droppable_arm_64" value="cd &ktest_dir;/*/.; ./droppable" />
+        <option name="min-kernel-version" key="mm_droppable_arm_64" value="6.12" />
+        <option name="test-command-line" key="mm_guard_regions_arm_64" value="cd &ktest_dir;/*/.; ./guard-regions -T smaps -T collapse" />
+        <option name="min-kernel-version" key="mm_guard_regions_arm_64" value="6.18" />
+        <option name="test-command-line" key="mm_madv_populate_arm_64" value="cd &ktest_dir;/*/.; ./madv_populate" />
+        <option name="min-kernel-version" key="mm_madv_populate_arm_64" value="5.15" />
+        <option name="test-command-line" key="mm_mdwe_test_arm_64" value="cd &ktest_dir;/*/.; ./mdwe_test" />
+        <option name="min-kernel-version" key="mm_mdwe_test_arm_64" value="6.6" />
+        <option name="test-command-line" key="mm_merge_arm_64" value="cd &ktest_dir;/*/.; ./merge -T anon_and_page_offset_mismatch_memfd" />
+        <option name="min-kernel-version" key="mm_merge_arm_64" value="6.18" />
+        <option name="test-command-line" key="mm_process_madv_arm_64" value="cd &ktest_dir;/*/.; ./process_madv -T invalid_advice_zero_length" />
+        <option name="min-kernel-version" key="mm_process_madv_arm_64" value="6.12" />
         <option name="test-command-line" key="mm_uffd_unit_tests_arm_64" value="cd &ktest_dir;/*/.; ./uffd-unit-tests" />
         <option name="test-command-line" key="seccomp_bpf_arm_64" value="cd &ktest_dir;/*/.; ./seccomp_bpf -T user_notification_wait_killable_after_reply" />
         <option name="min-kernel-version" key="seccomp_bpf_arm_64" value="6.12" />

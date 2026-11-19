@@ -49,6 +49,11 @@ DISABLED_TESTS = {
     'mm_on_fault_limit': 'b/564344583: Excluded from VTS in ACK',
     'mm_run_vmtests': 'b/564344583: Excluded from VTS; composite test runner',
 
+    # mm tests pending upstream selftest fixes
+    'mm_mseal_test': 'b/585667965: Zero-address subtests fail when SELinux denies mmap_zero with EACCES',
+    'mm_uffd_wp_mremap': 'b/585667965: test_one_folio() fails instead of skipping when mTHP allocation falls back',
+    'mm_mrelease_test': 'b/585667965: Retry after an ESRCH race faults up to 2 GiB and fails on ENOMEM instead of skipping',
+
     # Tests pending sh_test data inclusion
     'membarrier_test_single_thread': 'b/564344583: Pending inclusion in sh_test data',
     'membarrier_test_multi_thread': 'b/564344583: Pending inclusion in sh_test data',
