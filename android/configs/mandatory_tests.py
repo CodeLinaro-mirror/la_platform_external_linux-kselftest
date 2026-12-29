@@ -47,6 +47,8 @@ MANDATORY_TESTS = {
     'timers_raw_skew': True,
     'vDSO_kselftest_vdso_test_abi': True,
     'vDSO_kselftest_vdso_test_gettimeofday': True,
+    'mm_map_fixed_noreplace': True,
+    'mm_map_populate': True,
     'mm_mremap_dontunmap': True,
     'mm_mremap_test': True,
     'memfd_test': True,
@@ -72,6 +74,13 @@ MANDATORY_TESTS = {
     'cpu_hotplug_cpu_on_off_test': False,        # Requires CONFIG_HOTPLUG_CPU and offline support
     'kvm_pvm_wipe_mem': False,                   # Requires pKVM hypervisor support
     'rtc_rtctest': False,                        # Requires hardware RTC device (/dev/rtc0) with alarms
+    'mm_cow': False,                             # Subtests skip when THP/hugetlb/uffd features are absent
+    'mm_droppable': False,                       # Skips when MAP_DROPPABLE or MADV_PAGEOUT is unsupported
+    'mm_guard_regions': False,                   # Subtests skip when THP/uffd features are absent
+    'mm_madv_populate': False,                   # Subtests skip when soft-dirty is unavailable (e.g. arm64)
+    'mm_mdwe_test': False,                       # BTI subtests skip when HWCAP2_BTI is absent
+    'mm_merge': False,                           # Subtests skip when KSM/mseal/uprobes are absent
+    'mm_process_madv': False,                    # Subtests skip when THP/swap features are absent
     'mm_uffd_unit_tests': False,                 # Requires CONFIG_USERFAULTFD
     'seccomp_bpf': False,                        # seccomp-bpf filter tracing / TS_COMPAT
     'timers_inconsistency_check': False,         # Susceptible to CPU frequency scaling / virtualization

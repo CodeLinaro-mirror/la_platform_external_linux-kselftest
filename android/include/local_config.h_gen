@@ -1,0 +1,11 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Stub generated header for selftests/mm targets (cow.c, gup_longterm.c).
+ *
+ * Upstream tools/testing/selftests/mm/Makefile generates local_config.h_gen via
+ * check_config.sh when probing optional libraries; Android does not link
+ * liburing into kselftest binaries.
+ */
+#ifndef __ANDROID_KSELFTEST_MM_LOCAL_CONFIG_H_GEN
+#define __ANDROID_KSELFTEST_MM_LOCAL_CONFIG_H_GEN
+#endif /* __ANDROID_KSELFTEST_MM_LOCAL_CONFIG_H_GEN */
