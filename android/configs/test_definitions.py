@@ -212,6 +212,63 @@ ALL_TEST_CASES = [
         arches=['arm_64', 'x86_64', 'riscv_64'],
     ),
     TestCase(
+        'mm_cow',
+        'cd &ktest_dir;/*/.; ./cow',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='6.1',
+    ),
+    TestCase(
+        'mm_droppable',
+        'cd &ktest_dir;/*/.; ./droppable',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='6.12',
+    ),
+    TestCase(
+        'mm_guard_regions',
+        'cd &ktest_dir;/*/.; ./guard-regions -T smaps -T collapse',
+        arches=['arm_64', 'x86_64'],
+        # File-backed and shmem MADV_GUARD_INSTALL landed in 6.15 (ACK 6.18);
+        # exclude smaps subtest which checks VM_MAYBE_GUARD ("gu") from 6.19,
+        # and collapse subtest which needs the VM_MAYBE_GUARD check in
+        # retract_page_tables() (49e14dabed7a, android17-6.18 from 6.18.37).
+        min_kernel_version='6.18',
+    ),
+    TestCase(
+        'mm_madv_populate',
+        'cd &ktest_dir;/*/.; ./madv_populate',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='5.15',
+    ),
+    TestCase(
+        'mm_map_fixed_noreplace',
+        'cd &ktest_dir;/*/.; ./map_fixed_noreplace',
+        arches=['arm_64', 'x86_64'],
+    ),
+    TestCase(
+        'mm_map_populate',
+        'cd &ktest_dir;/*/.; ./map_populate',
+        arches=['arm_64', 'x86_64'],
+    ),
+    TestCase(
+        'mm_mdwe_test',
+        'cd &ktest_dir;/*/.; ./mdwe_test',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='6.6',
+    ),
+    TestCase(
+        'mm_merge',
+        'cd &ktest_dir;/*/.; ./merge -T anon_and_page_offset_mismatch_memfd',
+        arches=['arm_64', 'x86_64'],
+        # Exclude anon_and_page_offset_mismatch_memfd added post-6.18.
+        min_kernel_version='6.18',
+    ),
+    TestCase(
+        'mm_mrelease_test',
+        'cd &ktest_dir;/*/.; ./mrelease_test',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='5.15',
+    ),
+    TestCase(
         'mm_mremap_dontunmap',
         'cd &ktest_dir;/*/.; ./mremap_dontunmap',
         arches=['arm_64', 'arm_32', 'x86_64', 'x86_32'],
@@ -222,9 +279,29 @@ ALL_TEST_CASES = [
         arches=['arm_64', 'x86_64'],
     ),
     TestCase(
+        'mm_mseal_test',
+        'cd &ktest_dir;/*/.; ./mseal_test',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='6.12',
+    ),
+    TestCase(
+        'mm_process_madv',
+        'cd &ktest_dir;/*/.; ./process_madv -T invalid_advice_zero_length',
+        arches=['arm_64', 'x86_64'],
+        # Uses PIDFD_SELF added in 6.12; exclude invalid_advice_zero_length
+        # added post-6.18.
+        min_kernel_version='6.12',
+    ),
+    TestCase(
         'mm_uffd_unit_tests',
         'cd &ktest_dir;/*/.; ./uffd-unit-tests',
         arches=['arm_64', 'arm_32', 'x86_64', 'x86_32'],
+    ),
+    TestCase(
+        'mm_uffd_wp_mremap',
+        'cd &ktest_dir;/*/.; ./uffd-wp-mremap',
+        arches=['arm_64', 'x86_64'],
+        min_kernel_version='6.12',
     ),
     TestCase(
         'mm_compaction_test',
