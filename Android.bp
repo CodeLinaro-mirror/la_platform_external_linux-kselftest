@@ -1914,6 +1914,10 @@ cc_test {
     srcs: [
         "tools/testing/selftests/mm/cow.c",
     ],
+    extra_include_dir_deps: [
+        // #included by cow.c (.h_gen is not globbed by CCIncludeDirPhony)
+        "android/include/local_config.h_gen",
+    ],
     defaults: ["kselftest_template_defaults"],
     static_libs: [
         "libcap",
